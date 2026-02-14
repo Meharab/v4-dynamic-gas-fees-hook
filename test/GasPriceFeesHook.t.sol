@@ -163,4 +163,17 @@ contract TestGasPriceFeesHook is Test, Deployers {
         assertGt(outputFromDecreasedFeeSwap, outputFromBaseFeeSwap);
         assertGt(outputFromBaseFeeSwap, outputFromIncreasedFeeSwap);
     }
+
+    function test_SwapWithReducedFees(uint24 _gasPrice) public {
+        vm.assume(_gasPrice <= 9 gwei); // Ensure gas price is low enough to trigger increased fees
+    }
+
+    function test_SwapWithSameFees(uint24 _gasPrice) public {
+        vm.assume(_gasPrice >= 9 gwei && _gasPrice <= 11 gwei); // Ensure gas price is within the same fee range
+        // _gasPrice = uint24(bound(_gasPrice, 9 gwei, 11 gwei));
+    }
+
+    function test_SwapWithIncreasedFees(uint24 _gasPrice) public {
+        vm.assume(_gasPrice >= 11 gwei); // Ensure gas price is high enough to trigger increased fees
+    }
 }
